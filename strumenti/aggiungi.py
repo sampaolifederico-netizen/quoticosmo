@@ -32,7 +32,8 @@ def aggiungi(radice, origine, ora=None):
     post = json.loads((origine / "post.json").read_text(encoding="utf-8"))
     dest = a.cartella(cid)
     dest.mkdir(parents=True, exist_ok=True)
-    for f in post["media"] + [post["copertina"]] * bool(post.get("copertina")) + ["post.json"]:
+    copertina = [post["copertina"]] if post.get("copertina") else []
+    for f in post["media"] + copertina + ["post.json"]:
         shutil.copyfile(origine / f, dest / f)
     guai = a.problemi_contenuto(cid)
     if guai:
