@@ -1,0 +1,33 @@
+name: Pubblica su Instagram
+
+# PIANIFICAZIONE DISATTIVATA. Per attivarla, solo dopo l'ok di Federico:
+#   1. togliere il commento alle tre righe di "schedule" qui sotto;
+#   2. mettere "attiva": true in calendario.json.
+on:
+  workflow_dispatch:
+#  schedule:
+#    - cron: "7,27,47 8-23 * * *"
+#      timezone: "Europe/Rome"
+
+permissions: {}
+
+concurrency:
+  group: pubblica-instagram
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      # "ref: main" legge il registro aggiornato anche se l'esecuzione era in coda.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Pubblica il prossimo contenuto, se e' ora
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 strumenti/pubblica.py
