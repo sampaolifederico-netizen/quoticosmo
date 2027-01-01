@@ -1,13 +1,12 @@
 name: Pubblica su Instagram
 
-# PIANIFICAZIONE DISATTIVATA. Per attivarla, solo dopo l'ok di Federico:
-#   1. togliere il commento alle tre righe di "schedule" qui sotto;
-#   2. mettere "attiva": true in calendario.json.
+# ATTIVA dal 1 gennaio 2027 con l'ok di Federico. Per fermarla: commentare "schedule"
+# e mettere "attiva": false in calendario.json.
 on:
   workflow_dispatch:
-#  schedule:
-#    - cron: "7,27,47 8-23 * * *"
-#      timezone: "Europe/Rome"
+  schedule:
+    - cron: "7,27,47 8-23 * * *"
+      timezone: "Europe/Rome"
 
 permissions: {}
 

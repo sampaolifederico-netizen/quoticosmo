@@ -14,6 +14,7 @@ from unittest import mock
 
 RADICE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RADICE / "strumenti"))
+from aggiungi import aggiungi  # noqa: E402
 from archivio import ROMA, Archivio  # noqa: E402
 from instagram import ErroreAPI, EsitoIgnoto, Instagram  # noqa: E402
 from pubblica import Git, Redazione  # noqa: E402
@@ -195,6 +196,19 @@ class Scenari(unittest.TestCase):
         self.git("push", "-q", "origin", "main", cwd=altra)
         self.assertEqual(self.vai(), 0)
         self.assertEqual(self.remoto_voce("uno")["stato"], "pubblicato")
+
+    def test_aggiungi_approva_la_sua_uscita(self):
+        origine = self.tmp / "tre"
+        shutil.copytree(self.r / "contenuti/uno", origine)
+        p = json.loads((origine / "post.json").read_text())
+        (origine / "post.json").write_text(json.dumps(dict(p, didascalia="Testo tre")))
+        cal = json.loads((self.r / "calendario.json").read_text())
+        cal["uscite"].append({"quando": "2026-12-02T12:00", "contenuto": None, "approvato": False})
+        (self.r / "calendario.json").write_text(json.dumps(cal))
+        self.assertEqual(aggiungi(self.r, origine, ORA), "2026-12-02T12:00")
+        self.assertEqual(Archivio(self.r).controlla(), ([], []))
+        with self.assertRaises(SystemExit):
+            aggiungi(self.r, origine, ORA)
 
     def test_controlli_sul_contenuto(self):
         self.assertEqual(Archivio(self.r).controlla(), ([], []))

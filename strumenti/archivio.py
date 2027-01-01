@@ -92,7 +92,8 @@ class Archivio:
             err.append("didascalia oltre 2200 caratteri")
         if testo.count("#") > 30:
             err.append("piu' di 30 hashtag")
-        for m in media:
+        cop = p.get("copertina")
+        for m in media + ([cop] if cop else []):
             if "/" in m or not (dir_ / m).is_file():
                 err.append("manca il file " + m)
         if not err and tipo == "reel":
@@ -100,6 +101,8 @@ class Archivio:
                 err.append("un reel vuole un solo file .mp4")
             else:
                 err += self._video(dir_ / media[0])
+                if cop and (not jpeg(dir_ / cop) or (dir_ / cop).stat().st_size > 8_000_000):
+                    err.append("la copertina deve essere un JPEG sotto gli 8 MB")
         elif not err and tipo == "carosello":
             if not 2 <= len(media) <= 10:
                 err.append("un carosello vuole da 2 a 10 immagini")

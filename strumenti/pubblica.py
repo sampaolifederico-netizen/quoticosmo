@@ -197,11 +197,12 @@ class Redazione:
     def prepara(self, cid):
         p, dir_ = self.a.post(cid), self.a.cartella(cid)
         ia = p.get("generato_con_ia", False)
-        if p["tipo"] == "reel":
-            return self.ig.prepara_reel(dir_ / p["media"][0], p["didascalia"],
-                                        p.get("copertina_ms", 0), ia)
         base = "https://raw.githubusercontent.com/%s/%s/contenuti/%s/" % (
             self.repo, self.git.commit(), cid)
+        if p["tipo"] == "reel":
+            cop = p.get("copertina")
+            return self.ig.prepara_reel(dir_ / p["media"][0], p["didascalia"],
+                                        p.get("copertina_ms", 0), ia, base + cop if cop else None)
         return self.ig.prepara_carosello([base + m for m in p["media"]], p["didascalia"],
                                          p.get("testi_alternativi", []), ia)
 
