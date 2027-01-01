@@ -3,14 +3,14 @@
 Pubblicazione programmata di [@quoticosmo](https://www.instagram.com/quoticosmo/) con GitHub Actions.
 Il repository è pubblico: qui non va mai scritto il token, che vive solo nel secret `IG_TOKEN`.
 
-**Stato: disattivata.** Si attiva solo dopo l'ok esplicito di Federico.
+**Stato: attiva** dal 1 gennaio 2027. Escono solo i contenuti approvati da Federico.
 
 ## Come funziona
 
 - `calendario.json`: le uscite, in ora italiana. Esce solo ciò che ha `"approvato": true`.
 - `contenuti/<nome>/`: i file e `post.json`.
 - `registro/<nome>.json`: cosa è successo a ogni contenuto. Lo scrive il flusso, non va modificato a mano.
-- `strumenti/pubblica.py`: ogni 20 minuti, dalle 8 alle 24, pubblica al massimo un contenuto arrivato a scadenza, ad almeno 90 minuti dal precedente. GitHub può partire in ritardo, di solito di 10-30 minuti.
+- `strumenti/pubblica.py`: ogni 20 minuti, dalle 8 alle 24, pubblica al massimo un contenuto arrivato a scadenza, ad almeno 60 minuti dal precedente. GitHub può partire in ritardo, di solito di 10-30 minuti.
 
 Esempio di `post.json`:
 
@@ -33,7 +33,7 @@ Prima di caricare qualcosa: `python3 strumenti/controlla.py` e `python3 -m unitt
 
 ## Attivare, fermare, riprendere
 
-- **Attivare:** togliere il commento a `schedule` in `.github/workflows/pubblica.yml` e mettere `"attiva": true` nel calendario. Prima aggiornare le date: le uscite già scadute partirebbero subito, una ogni 90 minuti.
+- **Attivare:** togliere il commento a `schedule` in `.github/workflows/pubblica.yml` e mettere `"attiva": true` nel calendario. Prima aggiornare le date: le uscite già scadute partirebbero subito, una ogni 60 minuti.
 - **Fermare:** mettere `"attiva": false` e commentare `schedule`.
 - **`registro/PAUSA.txt`:** compare da solo se Instagram rifiuta il token o limita l'account. Risolvere la causa, poi cancellarlo.
 - **Stato `da_controllare`:** guardare prima il profilo. Se il post non c'è, cancellare la voce dal registro per riprovare; se c'è, correggere lo stato in `pubblicato`.

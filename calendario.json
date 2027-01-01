@@ -1,10 +1,12 @@
 {
-  "attiva": false,
-  "distanza_minima_minuti": 90,
+  "attiva": true,
+  "distanza_minima_minuti": 60,
   "uscite": [
-    {"quando": "2027-01-01T19:00", "contenuto": "luna-in-auto", "approvato": false},
-    {"quando": "2027-01-02T21:00", "contenuto": "sole-fitball", "approvato": false},
-    {"quando": "2027-01-03T20:00", "contenuto": "carosello-campo-da-calcio", "approvato": false},
+    {"quando": "2027-01-01T16:30", "contenuto": "luna-in-auto", "approvato": true},
+    {"quando": "2027-01-01T18:00", "contenuto": "sole-fitball", "approvato": true},
+    {"quando": "2027-01-01T21:00", "contenuto": "carosello-campo-da-calcio", "approvato": true},
+    {"quando": "2027-01-02T21:00", "contenuto": null, "approvato": false},
+    {"quando": "2027-01-03T20:00", "contenuto": null, "approvato": false},
     {"quando": "2027-01-04T19:00", "contenuto": null, "approvato": false},
     {"quando": "2027-01-05T19:00", "contenuto": null, "approvato": false},
     {"quando": "2027-01-06T18:00", "contenuto": null, "approvato": false},
