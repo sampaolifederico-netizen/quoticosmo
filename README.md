@@ -29,6 +29,7 @@ Immagini JPEG da 320 a 1440 px di larghezza, tra 4:5 e 1,91:1, massimo 8 MB. Vid
 `generato_con_ia` a `true` aggiunge l'etichetta IA di Instagram.
 
 Per aggiungere un contenuto approvato alla prima uscita libera: `python3 strumenti/aggiungi.py <cartella>`.
+Per cambiare video o immagini prima dell'uscita, senza toccare didascalia e data: `python3 strumenti/aggiungi.py --sostituisci <cartella>`.
 Prima di caricare qualcosa: `python3 strumenti/controlla.py` e `python3 -m unittest discover -s test`.
 
 ## Attivare, fermare, riprendere

@@ -87,6 +87,8 @@ class Archivio:
         testo, media, tipo = p.get("didascalia", ""), p.get("media", []), p.get("tipo")
         if not testo.strip():
             err.append("didascalia vuota")
+        if "da aggiungere" in testo.lower():
+            err.append("la didascalia contiene una nota di lavoro")
         # Instagram conta i caratteri in UTF-16: un'emoji ne vale due.
         if len(testo.encode("utf-16-le")) // 2 > 2200:
             err.append("didascalia oltre 2200 caratteri")
