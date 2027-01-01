@@ -1,0 +1,56 @@
+name: Verifica token Instagram (sola lettura)
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Controlla account e permesso di pubblicazione
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.error, urllib.request
+
+          BASE = "https://graph.facebook.com/v27.0/"
+          token = os.environ.get("IG_TOKEN", "").strip()
+          if not token:
+              sys.exit("ERRORE: il secret IG_TOKEN manca o e' vuoto.")
+
+          # Solo richieste GET. Il token va nell'intestazione, mai nell'URL,
+          # e le risposte complete non vengono mai stampate.
+          def get(path):
+              req = urllib.request.Request(
+                  BASE + path, headers={"Authorization": "Bearer " + token})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  try:
+                      err = json.load(e).get("error", {})
+                  except ValueError:
+                      err = {}
+                  sys.exit("ERRORE su %s: HTTP %s, tipo %s, codice %s, sottocodice %s" % (
+                      path.split("?")[0].split("/")[-1], e.code,
+                      err.get("type"), err.get("code"), err.get("error_subcode")))
+
+          accounts = get("me/assigned_instagram_accounts?fields=id,username").get("data", [])
+          print("Account visibili dal token:", len(accounts))
+          match = [a for a in accounts if a.get("username") == "quoticosmo"]
+          if not match:
+              sys.exit("ERRORE: quoticosmo non e' tra gli account visibili.")
+          print("OK: il token vede quoticosmo.")
+
+          # Questa lettura richiede il permesso instagram_content_publish.
+          limit = get(match[0]["id"] + "/content_publishing_limit?fields=quota_usage,config")
+          if not limit.get("data"):
+              sys.exit("ERRORE: nessuna risposta sul limite di pubblicazione.")
+          print("OK: limite di pubblicazione leggibile, post usati:",
+                limit["data"][0].get("quota_usage"))
+          print("Nessun contenuto e' stato pubblicato.")
+          PY
