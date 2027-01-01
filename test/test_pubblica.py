@@ -14,7 +14,7 @@ from unittest import mock
 
 RADICE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RADICE / "strumenti"))
-from aggiungi import aggiungi  # noqa: E402
+from aggiungi import aggiungi, sostituisci  # noqa: E402
 from archivio import ROMA, Archivio  # noqa: E402
 from instagram import ErroreAPI, EsitoIgnoto, Instagram  # noqa: E402
 from pubblica import Git, Redazione  # noqa: E402
@@ -209,6 +209,17 @@ class Scenari(unittest.TestCase):
         self.assertEqual(Archivio(self.r).controlla(), ([], []))
         with self.assertRaises(SystemExit):
             aggiungi(self.r, origine, ORA)
+
+    def test_sostituisci_solo_prima_dell_uscita(self):
+        nuovo = self.tmp / "due"
+        shutil.copytree(self.r / "contenuti/due", nuovo)
+        shutil.copy(nuovo / "immagine-2.jpg", nuovo / "immagine-1.jpg")
+        sostituisci(self.r, nuovo)
+        self.assertEqual((self.r / "contenuti/due/immagine-1.jpg").read_bytes(),
+                         (nuovo / "immagine-2.jpg").read_bytes())
+        Archivio(self.r).scrivi("due", stato="invio")
+        with self.assertRaises(SystemExit):
+            sostituisci(self.r, nuovo)
 
     def test_controlli_sul_contenuto(self):
         self.assertEqual(Archivio(self.r).controlla(), ([], []))

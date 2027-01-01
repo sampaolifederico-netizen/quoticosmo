@@ -1,6 +1,8 @@
 """Copia un contenuto APPROVATO da Federico e gli assegna un'uscita.
 
 Uso: python3 strumenti/aggiungi.py <cartella> [<cartella> ...]
+     python3 strumenti/aggiungi.py --sostituisci <cartella>
+       cambia solo media e copertina di un contenuto in calendario non ancora uscito.
 Se il calendario prevede gia' il contenuto usa quell'uscita, altrimenti la prima libera.
 """
 import json
@@ -43,6 +45,23 @@ def aggiungi(radice, origine, ora=None):
     return slot["quando"]
 
 
+def sostituisci(radice, origine):
+    a, origine = Archivio(radice), Path(origine)
+    cid = origine.name
+    slot = next((s for s in a.slot if s.get("contenuto") == cid and s.get("approvato")), None)
+    if not slot or a.voce(cid):
+        raise SystemExit(cid + " non e' in calendario o e' gia' stato inviato")
+    post = a.post(cid)
+    for f in post["media"] + ([post["copertina"]] if post.get("copertina") else []):
+        shutil.copyfile(origine / f, a.cartella(cid) / f)
+    guai = a.problemi_contenuto(cid)
+    if guai:
+        raise SystemExit("\n".join(guai))
+    return slot["quando"]
+
+
 if __name__ == "__main__":
-    for cartella in sys.argv[1:]:
-        print(cartella, "->", aggiungi(Path(__file__).resolve().parent.parent, cartella))
+    args = sys.argv[1:]
+    azione = sostituisci if args[:1] == ["--sostituisci"] else aggiungi
+    for cartella in args[azione is sostituisci:]:
+        print(cartella, "->", azione(Path(__file__).resolve().parent.parent, cartella))
