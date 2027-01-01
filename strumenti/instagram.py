@@ -90,9 +90,11 @@ class Instagram:
 
     # --- contenitori: preparano il contenuto, NON lo mettono online ---
 
-    def prepara_reel(self, video, didascalia, copertina_ms=0, ia=False):
+    def prepara_reel(self, video, didascalia, copertina_ms=0, ia=False, copertina=None):
         campi = dict(media_type="REELS", upload_type="resumable", caption=didascalia,
                      share_to_feed="true", thumb_offset=copertina_ms)
+        if copertina:
+            campi["cover_url"] = copertina
         if ia:
             campi["is_ai_generated"] = "true"
         cont = self._scrivi(self.id + "/media", **campi)["id"]

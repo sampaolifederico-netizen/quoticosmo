@@ -24,10 +24,11 @@ Esempio di `post.json`:
 }
 ```
 
-Per un reel: `"tipo": "reel"`, `"media": ["video.mp4"]` e, se serve, `"copertina_ms"` (il fotogramma di copertina).
+Per un reel: `"tipo": "reel"`, `"media": ["video.mp4"]` e, per la copertina, `"copertina": "copertina.jpg"` oppure `"copertina_ms"` (un fotogramma del video).
 Immagini JPEG da 320 a 1440 px di larghezza, tra 4:5 e 1,91:1, massimo 8 MB. Video MP4 H.264 con audio AAC, massimo 95 MB.
 `generato_con_ia` a `true` aggiunge l'etichetta IA di Instagram.
 
+Per aggiungere un contenuto approvato alla prima uscita libera: `python3 strumenti/aggiungi.py <cartella>`.
 Prima di caricare qualcosa: `python3 strumenti/controlla.py` e `python3 -m unittest discover -s test`.
 
 ## Attivare, fermare, riprendere

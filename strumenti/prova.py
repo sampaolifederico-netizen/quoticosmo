@@ -27,7 +27,7 @@ def passo(nome, azione):
         return False
 
 
-def main(video, *immagini):
+def main(video, copertina, *immagini):
     ig = Instagram(os.environ.get("IG_TOKEN", "").strip(), puo_pubblicare=False)
     ig.collega()
     prima = len(ig.recenti())
@@ -42,7 +42,8 @@ def main(video, *immagini):
 
     esiti = [
         passo("lettura permessi", permessi),
-        passo("reel preparato", lambda: ig.prepara_reel(video, "Prova tecnica", ia=False)),
+        passo("reel preparato", lambda: ig.prepara_reel(
+            video, "Prova tecnica", copertina=copertina)),
         passo("carosello preparato", lambda: ig.prepara_carosello(
             immagini, "Prova tecnica", ["Immagine di prova"] * len(immagini))),
     ]
