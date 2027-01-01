@@ -2,8 +2,6 @@ name: Prova senza pubblicare
 
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-0dl94s]
 
 permissions:
   contents: read
