@@ -4,14 +4,12 @@ Il token viaggia solo nelle intestazioni. Le risposte di Meta non vengono mai
 stampate (i link di paginazione contengono il token): si mostrano solo codici.
 """
 import json
-import os
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
 GRAPH = "https://graph.facebook.com/v27.0/"
-UPLOAD = "https://rupload.facebook.com/ig-api-upload/v27.0/"
 ACCOUNT = "quoticosmo"
 
 
@@ -54,17 +52,11 @@ class Instagram:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             try:
-                corpo = json.load(e)
-                err = corpo.get("error", {})
+                err = json.load(e).get("error", {})
             except (ValueError, AttributeError, OSError):
-                corpo, err = {}, {}
+                err = {}
             if not isinstance(err, dict):
                 err = {}
-            if not err and isinstance(corpo.get("debug_info"), dict):
-                # Il caricamento video risponde in un formato suo.
-                d = corpo["debug_info"]
-                testo = ("%s: %s" % (d.get("type"), d.get("message"))).replace(self._token, "***")
-                dove += " (%s)" % testo[:200]
             if e.code >= 500 or not err.get("code"):
                 raise EsitoIgnoto("%s: HTTP %s, codice %s, sottocodice %s" % (
                     dove, e.code, err.get("code"), err.get("error_subcode"))) from None
@@ -97,21 +89,15 @@ class Instagram:
     # --- contenitori: preparano il contenuto, NON lo mettono online ---
 
     def prepara_reel(self, video, didascalia, copertina_ms=0, ia=False, copertina=None):
-        campi = dict(media_type="REELS", upload_type="resumable", caption=didascalia,
+        # Il caricamento diretto (rupload) rifiuta i nostri reel con ProcessingFailedError:
+        # Meta scarica il video dal suo indirizzo pubblico, come per le immagini.
+        campi = dict(media_type="REELS", video_url=video, caption=didascalia,
                      share_to_feed="true", thumb_offset=copertina_ms)
         if copertina:
             campi["cover_url"] = copertina
         if ia:
             campi["is_ai_generated"] = "true"
         cont = self._scrivi(self.id + "/media", **campi)["id"]
-        with open(video, "rb") as f:
-            req = urllib.request.Request(UPLOAD + cont, data=f, method="POST", headers={
-                "Authorization": "OAuth " + self._token, "offset": "0",
-                "file_size": str(os.path.getsize(video)),
-                "Content-Length": str(os.path.getsize(video)),
-                "Content-Type": "application/octet-stream"})
-            if not self._invia("caricamento video", req, timeout=300).get("success"):
-                raise EsitoIgnoto("caricamento video: esito negativo")
         self.attendi(cont)
         return cont
 
