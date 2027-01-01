@@ -1,6 +1,8 @@
 {
-  "stato": "riprova",
+  "stato": "invio",
   "errore": "caricamento video: HTTP 400, codice None, sottocodice None",
-  "preparazioni": 1,
-  "aggiornato": "2027-01-01T15:30:59+00:00"
+  "preparazioni": 2,
+  "aggiornato": "2027-01-01T15:35:53+00:00",
+  "contenitore": "18037450883704556",
+  "invii": 1
 }
