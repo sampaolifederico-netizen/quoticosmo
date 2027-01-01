@@ -8,7 +8,7 @@
     {"quando": "2027-01-02T21:00", "contenuto": "universo-un-anno", "approvato": true},
     {"quando": "2027-01-03T20:00", "contenuto": null, "approvato": false},
     {"quando": "2027-01-04T19:00", "contenuto": null, "approvato": false},
-    {"quando": "2027-01-05T19:00", "contenuto": null, "approvato": false},
+    {"quando": "2027-01-05T19:00", "contenuto": "befana", "approvato": false},
     {"quando": "2027-01-06T18:00", "contenuto": null, "approvato": false},
     {"quando": "2027-01-07T19:00", "contenuto": null, "approvato": false},
     {"quando": "2027-01-08T21:00", "contenuto": null, "approvato": false},
