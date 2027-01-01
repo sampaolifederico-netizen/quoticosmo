@@ -5,8 +5,8 @@ name: Pubblica su Instagram
 on:
   workflow_dispatch:
   schedule:
-    - cron: "7,27,47 8-23 * * *"
-      timezone: "Europe/Rome"
+    # Ore UTC: conta solo che passi spesso, l'ora italiana la controlla pubblica.py.
+    - cron: "4,19,34,49 6-22 * * *"
 
 permissions: {}
 
