@@ -1,8 +1,11 @@
 {
-  "stato": "invio",
-  "errore": "caricamento video: HTTP 400, codice None, sottocodice None",
+  "stato": "pubblicato",
+  "errore": null,
   "preparazioni": 2,
-  "aggiornato": "2027-01-01T15:35:53+00:00",
+  "aggiornato": "2027-01-01T15:36:05+00:00",
   "contenitore": "18037450883704556",
-  "invii": 1
+  "invii": 1,
+  "media_id": "18400729336230023",
+  "link": "https://www.instagram.com/reel/DhqIvvIgB8v/",
+  "pubblicato_il": "2027-01-01T15:36:05+00:00"
 }
