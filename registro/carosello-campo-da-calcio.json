@@ -1,7 +1,11 @@
 {
-  "stato": "invio",
+  "stato": "pubblicato",
   "contenitore": "18037507103704556",
   "invii": 1,
   "preparazioni": 1,
-  "aggiornato": "2027-01-01T20:02:00+00:00"
+  "aggiornato": "2027-01-01T20:02:06+00:00",
+  "media_id": "18131871538905429",
+  "link": "https://www.instagram.com/p/DhqnPZ_F5e_/",
+  "pubblicato_il": "2027-01-01T20:02:06+00:00",
+  "errore": null
 }
