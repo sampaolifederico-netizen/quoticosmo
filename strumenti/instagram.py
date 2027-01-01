@@ -54,11 +54,17 @@ class Instagram:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             try:
-                err = json.load(e).get("error", {})
+                corpo = json.load(e)
+                err = corpo.get("error", {})
             except (ValueError, AttributeError, OSError):
-                err = {}
+                corpo, err = {}, {}
             if not isinstance(err, dict):
                 err = {}
+            if not err and isinstance(corpo.get("debug_info"), dict):
+                # Il caricamento video risponde in un formato suo.
+                d = corpo["debug_info"]
+                testo = ("%s: %s" % (d.get("type"), d.get("message"))).replace(self._token, "***")
+                dove += " (%s)" % testo[:200]
             if e.code >= 500 or not err.get("code"):
                 raise EsitoIgnoto("%s: HTTP %s, codice %s, sottocodice %s" % (
                     dove, e.code, err.get("code"), err.get("error_subcode"))) from None

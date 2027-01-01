@@ -18,4 +18,4 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/prove
-        run: python3 strumenti/prova.py prove/video.mp4 "$BASE/copertina.jpg" "$BASE/immagine-1.jpg" "$BASE/immagine-2.jpg"
+        run: python3 strumenti/diagnosi.py "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}"
