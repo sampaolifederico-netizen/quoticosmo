@@ -1,0 +1,40 @@
+name: Sveglia
+
+# Catena senza costi: ogni giro aspetta 30 minuti con il timer dell'ambiente
+# "attesa", avvia la pubblicazione se e' ora e prenota il giro successivo.
+# Si ferma da sola con "attiva": false. Lo schedule serve solo a farla ripartire.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 */3 * * *"
+
+permissions:
+  contents: read
+  actions: write
+
+# Una sola catena: un giro in corso e al massimo uno in attesa.
+concurrency:
+  group: sveglia
+  cancel-in-progress: false
+
+jobs:
+  giro:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: attesa
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            strumenti
+            registro
+      - name: Aspetta l'uscita vicina e prenota il giro dopo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          export CREATA="$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" --jq .created_at)"
+          python3 strumenti/sveglia.py
