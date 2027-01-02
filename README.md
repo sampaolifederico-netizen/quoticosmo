@@ -10,7 +10,8 @@ Il repository è pubblico: qui non va mai scritto il token, che vive solo nel se
 - `calendario.json`: le uscite, in ora italiana. Esce solo ciò che ha `"approvato": true`.
 - `contenuti/<nome>/`: i file e `post.json`.
 - `registro/<nome>.json`: cosa è successo a ogni contenuto. Lo scrive il flusso, non va modificato a mano.
-- `strumenti/pubblica.py`: ogni 15 minuti, dalla mattina alla sera, pubblica al massimo un contenuto arrivato a scadenza, ad almeno 60 minuti dal precedente. GitHub può partire in ritardo, di solito di 10-30 minuti.
+- `strumenti/pubblica.py`: ogni 15 minuti, dalla mattina alla sera, pubblica al massimo un contenuto arrivato a scadenza, ad almeno 60 minuti dal precedente. Le pianificazioni di GitHub partono anche con ore di ritardo, quindi fanno solo da riserva.
+- `Sveglia`: ogni 30 minuti controlla il calendario e avvia la pubblicazione all'ora esatta. Usa il timer dell'ambiente `attesa` (Settings > Environments, Wait timer 30). Se si ferma, avviarla a mano da Actions.
 
 Esempio di `post.json`:
 

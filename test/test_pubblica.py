@@ -18,6 +18,7 @@ from aggiungi import aggiungi, sostituisci  # noqa: E402
 from archivio import ROMA, Archivio  # noqa: E402
 from instagram import ErroreAPI, EsitoIgnoto, Instagram  # noqa: E402
 from pubblica import Git, Redazione  # noqa: E402
+import sveglia  # noqa: E402
 
 ORA = datetime(2026, 12, 1, 12, 10, tzinfo=ROMA)
 
@@ -220,6 +221,28 @@ class Scenari(unittest.TestCase):
         Archivio(self.r).scrivi("due", stato="invio")
         with self.assertRaises(SystemExit):
             sostituisci(self.r, nuovo)
+
+    def test_sveglia(self):
+        a = lambda: Archivio(self.r)  # noqa: E731
+        slot = datetime(2026, 12, 1, 12, 0, tzinfo=ROMA)
+        self.assertEqual(sveglia.piano(a(), slot - timedelta(hours=2)), (True, None))
+        self.assertEqual(sveglia.piano(a(), slot - timedelta(minutes=20)), (True, slot))
+        self.assertEqual(sveglia.piano(a(), ORA), (True, ORA))
+        for c in ("uno", "due"):
+            a().scrivi(c, stato="pubblicato")
+        self.assertEqual(sveglia.piano(a(), ORA), (True, None))
+        self.calendario(attiva=False)
+        self.assertEqual(sveglia.piano(a(), ORA), (False, None))
+
+    def test_sveglia_senza_timer_non_gira_a_vuoto(self):
+        adesso = datetime.now(ROMA)
+        for minuti, giri, esito in ((0, 0, 1), (30, 1, 0)):
+            creata = (adesso - timedelta(minutes=minuti)).isoformat()
+            with mock.patch.dict("os.environ", CREATA=creata), \
+                    mock.patch.object(sveglia, "piano", return_value=(True, None)), \
+                    mock.patch.object(sveglia, "avvia") as avvia, redirect_stdout(io.StringIO()):
+                self.assertEqual(sveglia.main(), esito)
+            self.assertEqual(avvia.call_count, giri)
 
     def test_controlli_sul_contenuto(self):
         self.assertEqual(Archivio(self.r).controlla(), ([], []))
